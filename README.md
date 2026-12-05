@@ -130,30 +130,56 @@ En la tarjeta **Resultados del ensayo**:
 Para un hilo uniforme de longitud fija $L = 100\text{ cm}$, con $x = L_1$ medido desde el extremo de $R_x$ y $L_2 = L - x$:
 
 - **Condición de equilibrio:**
-  $$R_x = R_p \cdot \frac{L_1}{L_2} = R_p \cdot \frac{x}{L - x}$$
+
+  $$
+  R_x = R_p \cdot \frac{L_1}{L_2} = R_p \cdot \frac{x}{L - x}
+  $$
+
 - **Posición teórica de equilibrio:**
-  $$L_{1,\text{ideal}} = L \cdot \frac{R_x}{R_x + R_p}$$
+
+  $$
+  L_{1,\text{ideal}} = L \cdot \frac{R_x}{R_x + R_p}
+  $$
+
 - **Desbalance relativo normalizado (detector ideal de alta impedancia):**
-  $$\frac{\Delta V}{V} = \frac{L_1}{L} - \frac{R_x}{R_x + R_p}$$
+
+  $$
+  \frac{\Delta V}{V} = \frac{L_1}{L} - \frac{R_x}{R_x + R_p}
+  $$
 
 ### Propagación de incertidumbres ($k = 2$)
 
 Al existir una restricción geométrica fija ($L_2 = L - L_1$), la propagación se realiza sobre una única variable espacial $x = L_1$ con coeficientes de sensibilidad promediados sobre la serie:
 
-$$\frac{\partial R_x}{\partial x} = \frac{R_p \, L}{(L - x)^2}, \qquad \frac{\partial R_x}{\partial R_p} = \frac{x}{L - x}$$
+$$
+\frac{\partial R_x}{\partial x} = \frac{R_p \, L}{(L - x)^2}, \qquad \frac{\partial R_x}{\partial R_p} = \frac{x}{L - x}
+$$
 
 Los tres aportes estándar se combinan en cuadratura:
 
 1. **Repetibilidad (Tipo A):**
-   $$u_A = \frac{s(R_x)}{\sqrt{n}}$$
+
+   $$
+   u_A = \frac{s(R_x)}{\sqrt{n}}
+   $$
+
 2. **Resolución de la regla (Tipo B, distribución rectangular, media división):**
-   $$u_{\text{regla}} = \overline{\left(\frac{\partial R_x}{\partial x}\right)} \cdot \frac{\Delta_{\text{regla}} / 2}{\sqrt{3}}$$
-3. **Tolerancia de la caja patrón (Tipo B, distribución rectangular):**
-   $$u_{\text{patrón}} = \overline{\left(\frac{\partial R_x}{\partial R_p}\right)} \cdot \frac{\text{tol}_{\%} \cdot R_p}{100\,\sqrt{3}}$$
+
+   $$
+   u_{\text{regla}} = \overline{\left(\frac{\partial R_x}{\partial x}\right)} \cdot \frac{\Delta_{\text{regla}} / 2}{\sqrt{3}}
+   $$
+
+3. **Tolerancia de la caja patrón (Tipo B, distribución rectangular, con $\text{tol}$ en %):**
+
+   $$
+   u_{\text{patrón}} = \overline{\left(\frac{\partial R_x}{\partial R_p}\right)} \cdot \frac{\text{tol} \cdot R_p}{100\,\sqrt{3}}
+   $$
 
 Finalmente:
 
-$$u_c = \sqrt{u_A^2 + u_{\text{regla}}^2 + u_{\text{patrón}}^2}, \qquad U = 2\,u_c$$
+$$
+u_c = \sqrt{u_A^2 + u_{\text{regla}}^2 + u_{\text{patrón}}^2}, \qquad U = 2\,u_c
+$$
 
 ---
 
