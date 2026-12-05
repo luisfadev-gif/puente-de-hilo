@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Puente de hilo e instrumental</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#173530;font:16px/1.45 "Segoe UI",sans-serif}main{max-width:1150px;margin:auto;padding:34px 22px}header small,.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#526d65}h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.05em;margin:2px 0 3px}h2{font-size:21px;margin:0 0 14px}p{margin:6px 0 14px}.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);gap:18px;margin:22px 0}.card{background:white;border:1px solid #cbd8d1;border-radius:16px;padding:22px}.board{background:#153c36;color:#f6fcf7}.board .eyebrow{color:#b4d2c8}.board svg{display:block;width:100%;height:auto}.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #63877c;padding-top:13px;gap:8px}.metrics span{display:block;font-size:13px;color:#c2dbd0}.metrics strong{font-size:clamp(16px,2vw,26px)}.pairs,.actions{display:flex;gap:10px;flex-wrap:wrap}.pairs label{flex:1;min-width:82px}label{display:block;font-weight:600;font-size:14px}input[type=number]{width:100%;border:1px solid #9fb5a9;border-radius:7px;padding:8px;font:inherit;color:inherit;margin:4px 0 12px}input[type=range]{width:100%;accent-color:#176850}button{border:1px solid #a4b8ab;color:#194c3e;background:#f1f6f1;border-radius:7px;cursor:pointer;padding:8px 12px;font:600 14px "Segoe UI",sans-serif}button:hover{background:#dcece1}button:focus-visible,input:focus-visible{outline:3px solid #cc8500}.primary{background:#195c48;color:white}.primary:hover{background:#204f42}.status{padding:8px 12px;background:#e9f2eb;border-radius:6px;margin-top:12px;font-size:14px}.board text{fill:#eef9f0;font:16px "Segoe UI",sans-serif}.board .tiny{font-size:13px;fill:#bed7cc}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:6px;border-bottom:1px solid #e1e8e0}th:first-child,td:first-child{text-align:left}th{font-size:13px;background:#eef4ed}td button{padding:4px 9px}details{margin-top:16px}summary{cursor:pointer;font-weight:650}footer{color:#546b61;font-size:14px;margin:16px 0}.scroll{overflow-x:auto}#warn{color:#9a361a}output{font-variant-numeric:tabular-nums}hr{border:0;border-top:1px solid #dce4dc;margin:15px 0}@media(max-width:760px){main{padding:18px 12px}.grid{grid-template-columns:1fr}.card{padding:15px}}
+:root{--ink:#172d48;--blue:#275685;--line:#c9d7e4;--accent:#ffc772}*{box-sizing:border-box}body{background:#ecf1f6;color:var(--ink);font-family:'Segoe UI',sans-serif}main{max-width:1240px}header{border-bottom:1px solid var(--line);padding-bottom:16px}header small,.eyebrow{color:#406384}h1{font-size:clamp(32px,4.4vw,58px)}.grid{grid-template-columns:minmax(0,1.75fr) minmax(275px,1fr)}.card{border-color:var(--line);box-shadow:0 6px 22px #132c4510;margin-bottom:14px}.grid .card{margin:0}.board{background-color:#132d46;background-image:linear-gradient(#40608025 1px,transparent 1px),linear-gradient(90deg,#40608025 1px,transparent 1px);background-size:20px 20px}.board .eyebrow,.metrics span{color:#bed0df}.board .metrics strong{color:white}.board svg{max-height:410px}.status{background:#eaf2fa;color:#183951}.primary{background:#255d88!important;color:white}input[type=range]{accent-color:#275685}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.results>div{background:#edf3f8;padding:13px;border-radius:8px}.results b{display:block;font-size:1.35rem}.plot{width:100%;height:auto;max-height:180px;background:#f6f9fc;border-radius:8px}.pairline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}select{font:inherit;padding:7px;border:1px solid var(--line);border-radius:6px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e68c2a}th{color:#23496d}#session{margin-top:14px}.minor{font-size:.92rem;color:#465e73}.board svg text{font-family:'Segoe UI',sans-serif}#note{min-height:1.4em}@media(max-width:760px){.grid{grid-template-columns:1fr}.results{grid-template-columns:1fr}.card{padding:15px}main{padding:20px 10px}}.components{width:100%;border-collapse:collapse}.components th,.components td{white-space:normal;text-align:left;vertical-align:top;padding:11px}.components tbody th{width:20%}.components tbody tr:nth-child(odd){background:#f3f7fa}@media(max-width:640px){.components thead{display:none}.components tr,.components td,.components th{display:block}.components tbody th{width:auto}.components td{padding-top:0}.components td:last-child:before{content:'Referencia · ';font-weight:650}}
+:root { color-scheme: only light; }
+.card input[type="number"], .card select, .card option {
+  color-scheme: only light;
+  background-color: #fff;
+  color: #10243a;
+  -webkit-text-fill-color: currentColor;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.card input[type="number"], .card select {
+  border: 1px solid #65798e;
+  max-width: 100%;
+  min-height: 40px;
+}
+.card input[type="number"]:focus-visible, .card select:focus-visible {
+  outline: 3px solid #266495;
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .card input[type="number"], .card select, .card option {
+    color: FieldText;
+    background-color: Field;
+    border-color: ButtonText;
+  }
+}
+#entryForm input,#groupName{background:white;color:#10243a;border:1px solid #65798e;padding:8px;border-radius:6px;font:inherit;max-width:100%;box-sizing:border-box}#groupName{display:block;width:100%;margin-top:4px}#groups{max-width:100%}.actions{margin:6px 0 12px}#rows button{margin:2px}#rows td:last-child{white-space:nowrap}.supply{border:1px solid #9eafbd;border-radius:8px;margin:10px 0 14px}.supply legend{font-weight:700}.supply select{margin-bottom:8px}.display{background:#16354b;color:#fff;padding:8px 12px;border-radius:5px}.display strong{font-size:20px}.supply [hidden]{display:none}#limit{color:#8c340d;font-weight:600}</style>
+<main><header><small>Laboratorio de Física II · TP 4</small><h1>Puente de hilo</h1><p>Ajustá el cursor hasta centrar la aguja y compará la posición con tus mediciones.</p></header><section class="card" id="unitsPanel"><h2>Unidades del ensayo</h2><div class="pairs"><label>Longitud <select id="unitL"><option value="cm">cm</option><option value="mm">mm</option></select></label><label>Resistencia <select id="unitR"><option value="Ω">Ω</option><option value="mΩ">mΩ</option></select></label><label>Corriente <select id="unitI"><option value="A">A</option><option value="mA">mA</option></select></label><label>Tensión <select id="unitV"><option value="V">V</option><option value="mV">mV</option></select></label></div></section>
+<section class="card"><h2>Ensayo físico</h2><div class="actions"><select id="groups" aria-label="Elegir ensayo"></select><button id="newGroup">Nuevo ensayo</button></div>
+<div class="pairs"><label>Nombre del ensayo<input id="groupName" maxlength="70"></label><label>Rₚ física (Ω)<input id="physP" type="number" step="any" min="0.001" max="1000000"></label><label>Rₓ de referencia (Ω)<input id="physR" type="number" step="any" min="0.001" max="1000000"></label></div>
+<p class="minor">Cargá la posición de equilibrio medida desde el extremo de Rₓ. El hilo mide 100 cm. Al cambiar las resistencias del ensayo, el banco digital adopta esos valores.</p>
+<form id="entryForm" novalidate><label for="reading">L₁ medida (cm)</label><div class="actions"><input id="reading" type="text" inputmode="decimal" placeholder="" autocomplete="off"><button id="saveReading" class="primary">Agregar medición</button><button type="button" id="cancelEdit" hidden>Cancelar edición</button></div></form><p role="status" id="entryNote"></p><details id="importPanel"><summary>Importar mediciones · TXT, CSV o Excel</summary>
+<p>Elegí un archivo con posiciones L₁. Podés usar una columna de valores, una tabla con encabezados o el CSV exportado por el simulador.</p>
+<label>Archivo de mediciones <input type="file" id="impFile" accept=".txt,.csv,.tsv,.xlsx"></label>
+<label id="sheetWrap" hidden>Hoja de Excel <select id="impSheet"></select></label>
+<label id="sepWrap" hidden>Separador <select id="impSep"><option value="auto">Automático</option><option value="one">Un valor por línea</option><option value="semi">Punto y coma</option><option value="tab">Tabulación</option><option value="comma">Coma</option></select></label>
+<div id="impConfig" hidden><label>Unidad de L₁ en el archivo <select id="fileUnit"><option value="cm">cm</option><option value="mm">mm</option></select></label><label><input type="checkbox" id="impHeader"> La primera fila contiene títulos</label><label>Columna de L₁ <select id="impCol"></select></label></div>
+<p id="impMsg" role="status"></p><div id="impPreview" class="scroll"></div><button id="impApply" disabled>Agregar al ensayo</button>
+<p class="minor">Se agregan las lecturas físicas al final de la serie. Se conservan las repeticiones y se calculan L₂ y Rₓ con el patrón del ensayo activo. Excel admite .xlsx.</p></details>
+<div class="scroll"><table><thead><tr><th>N.º</th><th>L₁ (cm)</th><th>L₂ (cm)</th><th>Rₓ calculada (Ω)</th><th>Acciones</th></tr></thead><tbody id="rows"></tbody></table></div><p id="storageNote" class="minor"></p></section><div class="grid"><section class="card board"><div class="eyebrow">Banco de ensayo · Hilo uniforme de 100 cm</div>
+<svg viewBox="0 0 640 360" role="img" aria-label="Puente de hilo con resistencia incógnita a la izquierda, patrón a la derecha, galvanómetro y cursor móvil">
+<g stroke="#9dbbb0" stroke-width="3" fill="none"><path d="M42 235V64H136 M222 64H423 M509 64H598V235 M42 235V322H305 M319 322H598V235"/><path d="M320 64V108"/><path id="lead"/><path d="M305 305v34 M319 312v20"/></g>
+<g fill="#2a544a" stroke="#dfb773" stroke-width="2"><rect x="136" y="50" width="86" height="28" rx="4"/><rect x="423" y="50" width="86" height="28" rx="4"/></g>
+<g text-anchor="middle"><text id="sx" x="179" y="37"></text><text id="sp" x="466" y="37"></text><text id="sourceLabel" x="320" y="355" class="tiny">Fuente de CC ideal</text></g>
+<path d="M267 159A58 58 0 0 1 373 159L369 180H271Z" fill="#f5f4df" stroke="#d0c19c" stroke-width="2"/><path d="M281 148 Q320 102 359 148" fill="none" stroke="#767a69"/><path d="M320 123v7" stroke="#18372d" stroke-width="2"/><text x="320" y="120" text-anchor="middle" style="fill:#18372d;font-size:12px">0</text><line id="needle" x1="320" y1="162" x2="320" y2="131" stroke="#b84432" stroke-width="3"/><circle cx="320" cy="162" r="4" fill="#263f34"/><text x="320" y="176" text-anchor="middle" style="fill:#264538;font-size:12px">G</text>
+<text x="384" y="145" class="tiny">Galvanómetro ideal</text><text x="384" y="164" class="tiny">Referencia: Welch 2732A</text><text x="60" y="222" class="tiny">Hilo de 100 cm</text><path d="M42 235H598" stroke="#dca75f" stroke-width="5"/><g id="ticks"></g><path id="tip" fill="#ffe09e"/><text id="sl1" x="150" y="288" text-anchor="middle"></text><text id="sl2" x="490" y="288" text-anchor="middle"></text></svg>
+<div class="metrics"><div><span>Cursor L₁</span><strong id="outL"></strong></div><div><span>Rx si hubiera equilibrio</span><strong id="outR"></strong></div><div><span>Desbalance ΔV/V</span><strong id="outV"></strong></div></div></section>
+<section class="card"><h2>Ajustes manuales</h2><div class="pairs"><label>Rx de referencia (Ω)<input id="rx" type="number" min="0.001" max="1000000" step="any" value=""></label><label>Rp patrón (Ω)<input id="rp" type="number" min="0.001" max="1000000" step="any" value=""></label></div>
+<fieldset class="supply"><legend>Fuente de CC ideal</legend><label for="imax">Iₘₐₓ del resistor patrón (A)</label><select id="imax"><option value="1.5">1,5 A</option><option value="0.5" selected>0,5 A</option><option value="0.15">0,15 A</option><option value="0.05">0,05 A</option></select><label for="vMode">Tensión entre los extremos del puente</label><select id="vMode"><option value="calc">Calcular Vₛ = Rₚ × Iₘₐₓ</option><option value="manual">Elegir Vₛ manualmente</option></select><label id="manualLabel" hidden>Vₛ elegida (V)<input id="manualV" type="number" min="0.001" max="30" step="any"></label><p class="display">Vₛ <strong id="sourceV">—</strong></p><p id="branch"></p><p id="limit" role="status"></p></fieldset><label for="resolution">Paso del cursor</label><select id="resolution"><option value="0.1">0,1 cm · apreciación de la guía</option><option value="0.01">0,01 cm · ajuste digital fino</option></select><label for="pos">Posición desde el lado de Rx (cm)</label><input type="range" id="slider" min="0.1" max="99.9" value="50" step="0.1" aria-label="Deslizar el cursor L₁"><input type="number" id="pos" min="0.1" max="99.9" value="50" step="0.1"><div class="actions"><button id="minus">− 0,1 cm</button><button id="plus">+ 0,1 cm</button></div><p id="warn" role="alert"></p><hr><div class="actions"><button id="balance" class="primary">Equilibrar automáticamente</button><button id="reset">Restablecer ajustes</button></div><div id="status" class="status" role="status"></div></section></div>
+<section class="card" aria-labelledby="componentsTitle"><h2 id="componentsTitle">Elementos conectados</h2>
+<table class="components"><thead><tr><th>Componente</th><th>Conexión en el simulador</th><th>Características del instrumental de la guía</th></tr></thead><tbody>
+<tr><th>Resistencia incógnita Rₓ</th><td>Extremo izquierdo del hilo al nodo central. Ajuste actual <b id="listRx"></b>.</td><td><b>Guía:</b> resistor de 5 Ω nominales y potencia máxima de 2 W.</td></tr>
+<tr><th>Resistencia patrón Rₚ</th><td>Nodo central al extremo derecho del hilo. Ajuste actual <b id="listRp"></b>.</td><td><b>Guía:</b> caja de resistencias patrón de clavijas, clase 0,2.</td></tr>
+<tr><th>Galvanómetro G</th><td>Entre el nodo central de las resistencias y el contacto móvil. El detector ideal indica el signo del desbalance y el paso por cero.</td><td>Instrumento fotografiado: The Welch Scientific Company, catálogo 2732A, cero central. El pulsador utilizado depende del ensayo.</td></tr>
+<tr><th>Hilo y cursor</th><td>Hilo uniforme de 100 cm entre los extremos del puente. Contacto móvil ideal a <b id="listPos"></b> del extremo de Rₓ.</td><td><b>Guía:</b> potenciómetro de hilo de 1000 mm, apreciación de 1 mm y tensión máxima de 3 V.</td></tr>
+<tr><th>Fuente de corriente continua</th><td>Alimenta los dos extremos del puente. El modelo usa la tensión de la fuente como referencia para calcular ΔV/V.</td><td><b>Guía:</b> fuente de hasta 30 V y 3 A. Vₛ se aplica entre ambos extremos del puente.</td></tr></tbody></table>
+<details><summary>Ver valores de la caja patrón y corrientes máximas</summary><p>Guía del TP4, página 24, lámina 35 · Puente de hilo – Planificación.</p><table><thead><tr><th>Resistores de la caja (Ω)</th><th>Corriente máxima por resistor (A)</th></tr></thead><tbody><tr><td>0,1 · 0,2 · 0,3 · 0,4</td><td>1,5</td></tr><tr><td>1 · 2 · 3 · 4</td><td>0,5</td></tr><tr><td>10 · 20 · 30 · 40</td><td>0,15</td></tr><tr><td>100 · 200 · 300 · 400</td><td>0,05</td></tr></tbody></table></details>
+<details><summary>Ver placa del galvanómetro Welch 2732A</summary><table><thead><tr><th>Tecla</th><th>Rango físico</th><th>Escala</th><th>Valor por división</th></tr></thead><tbody><tr><td>L · izquierda</td><td>±500 µA</td><td>Inferior</td><td>20 µA</td></tr><tr><td>Sin pulsar</td><td>±5 V</td><td>Inferior</td><td>0,2 V</td></tr><tr><td>R · derecha</td><td>±100 mV</td><td>Superior</td><td>4 mV</td></tr></tbody></table><p>La aguja digital amplifica el desbalance relativo para facilitar la búsqueda del cero. Reproducir la deflexión del instrumento físico requiere conocer la tecla usada, la alimentación, la resistencia del hilo y la resistencia de entrada del instrumento en ese rango.</p></details></section><section class="card"><h2>Resultados del <span id="activeTitle"></span></h2><div class="results"><div>Media física de L₁<b id="physical"></b></div><div>Equilibrio teórico<b id="prediction"></b></div><div>Teoría − media física<b id="gap"></b></div></div><svg class="plot" id="chart" viewBox="0 0 740 145" role="img" aria-label="Posiciones físicas individuales y posición teórica, en centímetros"></svg><p class="minor">Cada punto azul representa una lectura física. Los puntos apilados corresponden a lecturas repetidas. La línea naranja indica la predicción del modelo con los ajustes actuales.</p><p id="spread"></p>
+<h3>Error absoluto y relativo</h3><p>La comparación usa la media de las resistencias físicas y la referencia ingresada para este ensayo.</p><p id="errors"></p>
+<h3>Propagación de incertidumbres</h3><div class="pairs"><label>División de regla (mm)<input id="division" type="number" min="0.001" step="any" value="1"></label><label>Límite del patrón (± % de Rₚ)<input id="tol" type="number" min="0" step="any" value="0.2"></label></div>
+<p>Para un hilo de longitud fija L = 100 cm, L₂ = L − L₁. Al mover el cursor, ambas longitudes cambian en sentidos opuestos. Se propaga una sola coordenada x = L₁ mediante Rₓ = Rₚ x/(L − x).</p>
+<details><summary>Ver método y supuestos</summary><p>Las sensibilidades de cada lectura son ∂Rₓ/∂x = Rₚ L/(L − x)² y ∂Rₓ/∂Rₚ = x/(L − x). Para la media de resistencias se promedian esas sensibilidades. Se considera independiente el patrón de la posición.</p><p>La repetibilidad aporta uₐ = s(Rₓ)/√n. Para la regla se toma media división y para el patrón el límite porcentual indicado; ambos límites se dividen por √3 (distribución rectangular). Por criterio conservador se trata el aporte de resolución como común a las lecturas, sin dividirlo por √n. Puede solaparse con la dispersión. El 0,2 % inicial supone que la clase del patrón se aplica al valor ajustado. Verificá ese criterio para tu caja.</p>
+<p>u꜀ = √(uₐ² + uᵣₑgₗₐ² + uₚₐₜᵣóₙ²). Se aplica el factor de cobertura k = 2 para informar la incertidumbre expandida U = 2u꜀.</p></details><p id="budget"></p>
+<h3>Resultado final</h3><p class="status" id="finalRx"></p></section>
+<section class="card"><h2>Registro digital</h2><p>Ajustá el cursor y registrá la posición cuando consideres que la aguja está centrada. Cada fila conserva los ajustes y el método utilizado.</p><div class="actions"><button class="primary" id="record">Registrar lectura</button><button id="csv">Descargar CSV</button><button id="undo">Quitar última</button></div><p id="note" role="status"></p><div class="scroll"><table id="session"><thead><tr><th>N.º</th><th>Método</th><th>Rx ref. (Ω)</th><th>Rp (Ω)</th><th>Paso (cm)</th><th>L₁ (cm)</th><th>L₂ (cm)</th><th>Rx por razón (Ω)</th><th>ΔV/V (%)</th><th>Vₛ (V)</th><th>Iₘₐₓ (A)</th></tr></thead><tbody id="log"></tbody></table></div><p class="minor">Las filas corresponden al ensayo activo. El CSV incluye también la serie física, identificada por separado. Una lectura fuera de equilibrio solo expresa la resistencia que equilibraría el puente en esa posición.</p></section><section class="card"><h2>Comparación con el laboratorio</h2><p id="groupSummary"></p><p id="difference"></p><button id="mean">Situar cursor cerca de la media</button>
+
+<details><summary>Cómo interpretar el galvanómetro y los cálculos</summary><p>El modelo supone un hilo uniforme y contactos ideales. L₁ se mide desde el extremo de Rx y L₂ = 100 − L₁. En equilibrio se cumple Rx = Rp × L₁/L₂. Fuera del equilibrio, el indicador «Rx por longitudes» muestra qué resistencia equilibraría el puente en esa posición.</p><p>La aguja indica el signo del desbalance. ΔV/V = L₁/100 − Rx/(Rx + Rp) es la diferencia de potencial normalizada entre los dos puntos medios con el detector ideal de alta impedancia. El ángulo se amplifica para ver desviaciones pequeñas y se limita en los extremos. Para dar la corriente del galvanómetro en amperios harían falta otros datos del circuito.</p><p>La posición ideal es 100 × Rx/(Rx + Rp). El equilibrio se reconoce dentro de medio paso del cursor. La posición ideal puede caer entre dos graduaciones.  El cálculo de equilibrio depende de la razón de resistencias.</p></details></section><footer>Las posiciones de la tabla y la media se ajustan al paso de cursor seleccionado. Las resistencias físicas se calculan con el patrón del ensayo elegido.</footer></main>
+<script>
+const el=id=>document.getElementById(id);
+const num=(v,n)=>v.toLocaleString('es-AR',{minimumFractionDigits:n,maximumFractionDigits:n});
+const units={L:'cm',R:'Ω',I:'A',V:'V'};
+const scales={cm:1,mm:10,'Ω':1,'mΩ':1000,A:1,mA:1000,V:1,mV:1000};
+const factor=k=>scales[units[k]];
+const scaled=(n,k)=>n==null?'':Number((n*factor(k)).toPrecision(15));
+const display=(n,k,d)=>n==null?'—':num(n*factor(k),Math.max(0,d-Math.log10(factor(k))));
+const measure=(n,k,d)=>display(n,k,d)+' '+units[k];
+const dims={physP:'R',physR:'R',rp:'R',rx:'R',pos:'L',manualV:'V',division:'L'};
+const inputScale=id=>factor(dims[id])/(id==='division'?10:1);
+const baseValue=id=>el(id).valueAsNumber/inputScale(id);
+function put(id,value){el(id).value=value==null||!Number.isFinite(value)?'':Number((value*inputScale(id)).toPrecision(15))}
+const bounds=Object.fromEntries(Object.keys(dims).map(id=>[id,['min','max','step'].map(a=>el(id).getAttribute(a))]));
+function limits(){for(const id of Object.keys(dims)){if(id==='pos')continue;['min','max','step'].forEach((a,i)=>{const v=bounds[id][i];if(v&&v!=='any')el(id).setAttribute(a,String(Number((Number(v)*inputScale(id)).toPrecision(15))))})}const s=step();el('pos').min=s*factor('L');el('pos').max=scaled(100-s,'L');el('pos').step=s*factor('L')}
+const labels=[];const walk=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);
+while(walk.nextNode()){const node=walk.currentNode;if(node.parentElement.closest('#unitsPanel,#fileUnit,.components,details:has(table) table')||!node.nodeValue.trim())continue;
+ if(/\bcm\b|\bmm\b|Ω|\(A\)|\(V\)|\d A\b/.test(node.nodeValue)&&!node.parentElement.closest('section[aria-labelledby="componentsTitle"]'))labels.push([node,node.nodeValue])}
+function relabel(){const originals={cm:'L',mm:'L','Ω':'R',A:'I',V:'V'};for(const [node,t] of labels){node.nodeValue=t.replace(/(\d+(?:,\d+)?) (cm|mm|Ω|A|V)(?=\s|[.,);]|$)/g,(_,n,u)=>Number((Number(n.replace(',','.'))*factor(originals[u])/(u==='mm'?10:1)).toPrecision(12)).toLocaleString('es-AR')+' '+units[originals[u]]).replace(/\((cm|mm|Ω|A|V)\)/g,(_,u)=>'('+units[originals[u]]+')')}
+ el('reading').placeholder=units.L==='mm'?'Ej. 497':'Ej. 49,7';el('chart').setAttribute('aria-label','Posiciones de equilibrio en '+units.L);
+ el('ticks').querySelectorAll('text').forEach((t,i)=>t.textContent=scaled(10*i,'L'));
+}
+const key='tp4-hilo-ensayos-v9';
+function blank(n){return {name:'Ensayo '+n,p:null,r:null,benchP:null,benchR:null,imax:0.5,mode:'calc',manual:null,readings:[],sessions:[]}}
+let groups=[blank(1)],active=0;
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&Array.isArray(saved.groups)&&saved.groups.length&&saved.groups.every(g=>typeof g.name==='string'&&(g.p===null||Number.isFinite(g.p))&&(g.r===null||Number.isFinite(g.r))&&Array.isArray(g.sessions)&&Array.isArray(g.readings)&&g.readings.every(x=>Number.isFinite(x)&&x>0&&x<100))){groups=saved.groups;active=groups[saved.active]?saved.active:0}}catch{}
+let group,readings,sessions,editing=null,method='Manual';
+function persist(){try{localStorage.setItem(key,JSON.stringify({groups,active}));el('storageNote').textContent='Ensayos guardados en este navegador. Descargá el CSV para conservar las mediciones fuera de esta PC.'}catch{el('storageNote').textContent='Este navegador no pudo guardar los ensayos. Descargá el CSV antes de cerrar.'}}
+function stopEdit(){editing=null;el('reading').value='';el('saveReading').textContent='Agregar medición';el('cancelEdit').hidden=true}
+function physicalRows(){
+ const body=el('rows');body.replaceChildren();
+ readings.forEach((x,i)=>{const row=body.insertRow();
+ [i+1,scaled(x,'L').toLocaleString('es-AR',{maximumFractionDigits:9}),scaled(100-x,'L').toLocaleString('es-AR',{maximumFractionDigits:9}),group.p===null?'—':display(group.p*x/(100-x),'R',3)].forEach(v=>row.insertCell().textContent=v);
+ const cell=row.insertCell();function action(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;cell.append(b)}
+ action('Probar',()=>move(x,'Dato físico'));
+ action('Editar',()=>{editing=i;el('reading').value=String(scaled(x,'L')).replace('.',',');el('saveReading').textContent='Guardar cambio';el('cancelEdit').hidden=false;el('reading').focus()});
+ action('Quitar',()=>{readings.splice(i,1);stopEdit();changed()})});
+}
+function changed(){physicalRows();update();persist()}
+function selectGroup(){clearImport();group=groups[active];for(const k of Object.keys(units)){const u=group.units?.[k];el('unit'+k).value=u||({L:'mm',R:'Ω',I:'A',V:'V'})[k];units[k]=el('unit'+k).value}relabel();limits();readings=group.readings;sessions=group.sessions;
+ el('groups').replaceChildren(...groups.map((g,i)=>new Option(g.name,String(i))));el('groups').value=String(active);
+ put('division',group.division===undefined?1:group.division);el('tol').value=group.tol===undefined?0.2:group.tol??'';el('groupName').value=group.name;put('physP',group.p);put('physR',group.r);put('rp',group.benchP);put('rx',group.benchR);el('imax').value=group.imax;el('vMode').value=group.mode;put('manualV',group.manual);
+ stopEdit();el('entryNote').textContent='';el('note').textContent='';el('resolution').value='0.1';setStep(50);physicalRows();refresh();persist()}
+el('newGroup').onclick=()=>{groups.push(blank(groups.length+1));active=groups.length-1;selectGroup();el('groupName').focus();el('groupName').select()};
+el('groups').onchange=()=>{active=Number(el('groups').value);selectGroup()};
+el('groupName').onchange=()=>{group.name=el('groupName').value.trim()||'Ensayo '+(active+1);el('groupName').value=group.name;el('groups').selectedOptions[0].textContent=group.name;el('activeTitle').textContent=group.name;persist()};
+for(const [id,field,bench] of [['physP','p','rp'],['physR','r','rx']])el(id).onchange=()=>{const input=el(id);if(!input.validity.valid){put(id,group[field]);el('entryNote').textContent='Resistencia fuera del rango permitido.';return}group[field]=input.value?baseValue(id):null;group[bench==='rp'?'benchP':'benchR']=group[field];put(bench,group[field]);method='Manual';el('entryNote').textContent='Resistencia actualizada.';changed()};
+el('cancelEdit').onclick=stopEdit;
+el('entryForm').onsubmit=e=>{e.preventDefault();const raw=el('reading').value.trim().replace(',','.');const x=Number(raw)/factor('L');
+ if(!/^\d*\.?\d+$/.test(raw)||!(x>0&&x<100)){el('entryNote').textContent='Ingresá una longitud mayor que 0 y menor que '+measure(100,'L',0)+'.';return}
+ if(editing===null)readings.push(x);else readings[editing]=x;stopEdit();changed();el('entryNote').textContent='Medición guardada.';el('reading').focus()};
+
+function step(){return Number(el('resolution').value)}
+function move(x,origin='Manual'){method=origin;const s=step();put('pos',Number(Math.min(100-s,Math.max(s,Math.round(x/s)*s)).toFixed(2)));update()}
+function voltage(){
+ const p=baseValue('rp');
+ if(group.mode==='manual')return el('manualV').value&&el('manualV').validity.valid?baseValue('manualV'):null;
+ return Number.isFinite(p)&&el('rp').validity.valid?p*group.imax:null;
+}
+function showSource(v,r,p){el('manualLabel').hidden=group.mode!=='manual';
+ const label=v===null?'—':scaled(v,'V').toLocaleString('es-AR',{maximumSignificantDigits:7})+' '+units.V;
+ el('sourceV').textContent=label;el('sourceLabel').textContent='Fuente de CC ideal · '+label;
+ const current=v!==null&&r>0&&p>0?v/(r+p):null;
+ el('branch').textContent=current===null?'':('Corriente de la rama Rₓ + Rₚ en equilibrio: '+measure(current,'I',4)+'. Caída sobre Rₚ: '+measure(current*p,'V',3)+'.');
+ const limits=[];if(v>3)limits.push('Vₛ supera los 3 V del hilo de la guía.');if(v>30)limits.push('Vₛ supera los 30 V de la fuente de la guía.');if(current>group.imax)limits.push('La corriente de la rama supera la Iₘₐₓ elegida.');el('limit').textContent=limits.join(' ');
+}
+el('imax').onchange=()=>{group.imax=Number(el('imax').value);update();persist()};
+el('vMode').onchange=()=>{group.mode=el('vMode').value;update();persist()};
+el('manualV').oninput=()=>{group.manual=el('manualV').validity.valid&&el('manualV').value?baseValue('manualV'):null;update();persist()};
+function update(){
+ const x=baseValue('pos'),r=baseValue('rx'),p=baseValue('rp');
+ const v=voltage();showSource(v,r,p);const valid=v!==null&&['pos','rx','rp'].every(id=>el(id).value!==''&&el(id).validity.valid);
+ el('warn').textContent=valid?'':'Completá las resistencias y revisá la tensión y la posición del cursor.';
+ for(const [target,src] of [['listRx','rx'],['listRp','rp'],['listPos','pos']]){const field=el(src);el(target).textContent=field.validity.valid&&Number.isFinite(field.valueAsNumber)?field.valueAsNumber.toLocaleString('es-AR',{maximumFractionDigits:9})+(' '+units[dims[src]]):'—'}
+ renderChart(valid?100*r/(r+p):null);el('record').disabled=!valid;el('balance').disabled=!valid;
+ if(!valid){for(const id of ['sx','sp','sl1','sl2','outL','outR','outV','status','difference'])el(id).textContent='—';el('needle').style.visibility='hidden';el('tip').style.visibility='hidden';el('lead').style.visibility='hidden';return}
+ for(const id of ['needle','tip','lead'])el(id).style.visibility='visible';
+ const ideal=100*r/(r+p),delta=(x-ideal)/100,px=42+5.56*x;
+ el('slider').value=x;el('sx').textContent='Rx = '+scaled(r,'R').toLocaleString('es-AR',{maximumSignificantDigits:9})+' '+units.R;el('sp').textContent='Rp = '+scaled(p,'R').toLocaleString('es-AR',{maximumSignificantDigits:9})+' '+units.R;
+ el('sl1').textContent='L₁ = '+display(x,'L',2)+' '+units.L+'';el('sl2').textContent='L₂ = '+display(100-x,'L',2)+' '+units.L+'';
+ el('outL').textContent=display(x,'L',2)+' '+units.L+'';el('outR').textContent=measure(p*x/(100-x),'R',3);el('outV').textContent=(delta>0?'+':'')+num(delta*100,3)+' %';
+ el('needle').setAttribute('transform','rotate('+Math.max(-51,Math.min(51,delta*1250))+' 320 162)');
+ el('lead').setAttribute('d','M320 180V188L'+px+' 213');el('tip').setAttribute('d','M'+(px-7)+' 213h14l-7 20Z');
+ const inside=ideal>=step()/2 && ideal<=100-step()/2;
+ el('status').textContent=!inside?'Equilibrio fuera del recorrido ajustable.':Math.abs(x-ideal)<=step()/2+1e-9?'Puente equilibrado a la resolución del cursor.':delta<0?'Aumentá L₁ para acercar la aguja al cero.':'Disminuí L₁ para acercar la aguja al cero.';
+ el('balance').disabled=!inside;
+ el('difference').textContent=readings.length?'El modelo se compara con la media del ensayo «'+group.name+'».':'Agregá la primera medición para comparar el ensayo con el modelo.';
+}
+for(let i=0;i<=100;i++){const x=42+5.56*i;el('ticks').insertAdjacentHTML('beforeend','<path stroke="#b9cfc1" d="M'+x+' 241v'+(i%10===0?10:4)+'"/>'+(i%10===0?'<text class="tiny" text-anchor="middle" x="'+x+'" y="267">'+i+'</text>':''))}
+
+['pos','rx','rp'].forEach(id=>el(id).oninput=()=>{method='Manual';if(id!=='pos'){group[id==='rp'?'benchP':'benchR']=el(id).validity.valid&&el(id).value?baseValue(id):null;persist()}update()});el('slider').oninput=()=>move(+el('slider').value);
+el('plus').onclick=()=>move(+el('slider').value+.1);el('minus').onclick=()=>move(+el('slider').value-.1);
+el('mean').onclick=()=>move(mean(readings),'Media física');el('balance').onclick=()=>move(100*baseValue('rx')/(baseValue('rx')+baseValue('rp')),'Automático');
+el('reset').onclick=()=>{put('rx',group.r);put('rp',group.p);group.benchP=group.p;group.benchR=group.r;persist();el('resolution').value='0.1';setStep(50)};
+const mean=a=>a.reduce((t,v)=>t+v,0)/a.length;
+function uncertainty(){
+ el('activeTitle').textContent=group.name;
+ const n=readings.length,p=group.p,ref=group.r;
+ const values=p===null?[]:readings.map(x=>p*x/(100-x));
+ const m=values.length?mean(values):null;
+ el('errors').textContent=m===null||ref===null?'Ingresá Rₚ física, Rₓ de referencia y al menos una lectura.':'Error absoluto |R̄ₓ − Rref| = '+measure(Math.abs(m-ref),'R',4)+' · Error relativo |R̄ₓ − Rref| / Rref = '+num(Math.abs(m-ref)/ref,5)+' ('+num(100*Math.abs(m-ref)/ref,2)+' %).';
+ const ready=['division','tol'].every(id=>el(id).value!==''&&el(id).validity.valid);
+ if(n<2||m===null||!ready){el('budget').textContent='Se requieren dos lecturas, Rₚ física y los datos de regla y patrón.';el('finalRx').textContent='Rₓ = (valor ± U) '+units.R+' · pendiente de datos';return}
+ const uA=Math.sqrt(values.reduce((s,r)=>s+(r-m)**2,0)/(n*(n-1)));
+ const uRule=mean(readings.map(x=>p*100/(100-x)**2))*baseValue('division')/20/Math.sqrt(3);
+ const uPattern=mean(readings.map(x=>x/(100-x)))*p*el('tol').valueAsNumber/100/Math.sqrt(3);
+ const uc=Math.hypot(uA,uRule,uPattern),U=2*uc;
+ const reportU=scaled(U,'R');const digits=Math.min(15,Math.max(0,1-Math.floor(Math.log10(Number(reportU.toPrecision(2))))));
+ el('budget').textContent='Aportes estándar en '+units.R+' · Repetibilidad: '+display(uA,'R',5)+' · Regla: '+display(uRule,'R',5)+' · Patrón: '+display(uPattern,'R',5)+' · Combinada u꜀: '+display(uc,'R',5)+'.';
+ el('finalRx').textContent='Rₓ = ('+num(scaled(m,'R'),digits)+' ± '+num(Number(reportU.toPrecision(2)),digits)+') '+units.R+'   ·   U expandida, k = 2';
+}
+for(const id of ['division','tol'])el(id).oninput=()=>{const field=el(id);group[id]=field.value!==''&&field.validity.valid?(id==='division'?baseValue(id):field.valueAsNumber):null;uncertainty();persist()};
+function renderChart(ideal){
+ uncertainty();
+ const n=readings.length;el('mean').disabled=!n;
+ el('groupSummary').textContent=group.name+' · '+n+' mediciones · Rₚ física '+((group.p==null?null:scaled(group.p,'R').toLocaleString('es-AR'))??'—')+' '+units.R+' · referencia '+((group.r==null?null:scaled(group.r,'R').toLocaleString('es-AR'))??'—')+' '+units.R+'.';
+ if(!n){el('physical').textContent=el('gap').textContent='—';el('prediction').textContent=ideal===null?'—':display(ideal,'L',2)+' '+units.L+'';el('chart').replaceChildren();el('spread').textContent='Cargá las posiciones medidas en el ensayo físico.';return}
+ const avg=mean(readings), sd=n>1?Math.sqrt(readings.reduce((s,x)=>s+(x-avg)**2,0)/(n-1)):null,rs=readings.map(x=>group.p*x/(100-x));
+ el('physical').textContent=display(avg,'L',2)+' '+units.L+'';
+ el('prediction').textContent=ideal===null?'—':display(ideal,'L',2)+' '+units.L+'';
+ el('gap').textContent=ideal===null?'—':(ideal>=avg?'+':'')+display(ideal-avg,'L',2)+' '+units.L+'';
+ const lo=Math.floor( readings.reduce((a,b)=>Math.min(a,b),ideal??avg)*2)/2-.2, hi=Math.ceil(readings.reduce((a,b)=>Math.max(a,b),ideal??avg)*2)/2+.2;
+ const px=v=>48+644*(v-lo)/(hi-lo);
+ let svg='<path d="M48 97H692" stroke="#849bb1"/>';
+ for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,x=px(v);svg+='<path d="M'+x+' 94v8" stroke="#849bb1"/><text x="'+x+'" y="122" text-anchor="middle" fill="#244560" font-size="14">'+display(v,'L',2)+'</text>'}
+ const frequencies=new Map();for(const v of readings)frequencies.set(v,(frequencies.get(v)||0)+1);const stride=Math.min(15,65/Math.max(1,...frequencies.values()));const stack=new Map();for(const v of readings){let count=stack.get(v)||0;stack.set(v,count+1);svg+='<circle cx="'+px(v)+'" cy="'+(83-count*stride)+'" r="6" fill="#28699a"><title>'+display(v,'L',2)+' '+units.L+'</title></circle>'}
+ if(ideal!==null)svg+='<path d="M'+px(ideal)+' 20V97" stroke="#c26318" stroke-width="3"><title>Equilibrio teórico</title></path>';
+ el('chart').innerHTML=svg;
+ el('spread').textContent='Rₓ media: '+(group.p===null?'—':display(mean(rs),'R',3))+' '+units.R+'. '+(n>1?'Desviación estándar muestral de L₁: '+display(sd,'L',3)+' '+units.L+'. Incertidumbre estándar de la media por repetición: '+display(sd/Math.sqrt(n),'L',3)+' '+units.L+'.':'Con dos o más lecturas se calcula la dispersión.')+' Diferencia de la Rₓ media respecto de la referencia física: '+(group.p===null||group.r===null?'—':display(mean(rs)-group.r,'R',3))+' '+units.R+'.';}
+function setStep(pos){const s=step();for(const id of ['pos','slider']){Object.assign(el(id),{min:s,max:(100-s).toFixed(2),step:s})}limits();move(pos)}
+el('resolution').onchange=()=>setStep(Number(el('slider').value));
+function refresh(){el('log').replaceChildren();sessions.forEach((d,i)=>{const tr=el('log').insertRow();[i+1,d.method,display(d.r,'R',3),display(d.p,'R',3),display(d.s,'L',2),display(d.x,'L',2),display(100-d.x,'L',2),display(d.result,'R',3),num(d.delta,3),display(d.v,'V',3),display(d.imax,'I',2)].forEach(v=>tr.insertCell().textContent=v)});el('undo').disabled=!sessions.length}
+el('record').onclick=()=>{const x=baseValue('pos'),r=baseValue('rx'),p=baseValue('rp');sessions.push({method,r,p,x,v:voltage(),imax:group.imax,s:step(),result:p*x/(100-x),delta:x-100*r/(r+p)});refresh();persist();el('note').textContent='Lectura '+sessions.length+' registrada · '+method+'.'};
+el('undo').onclick=()=>{sessions.pop();refresh();persist();el('note').textContent='Se quitó la última lectura digital.'};
+el('csv').onclick=()=>{const rows=[['Serie','N','Método','Rx ref (Ω)','Rp (Ω)','Paso cursor (cm)','L1 (cm)','L2 (cm)','Rx por razón (Ω)','Desbalance (%)','Vs (V)','Imax (A)'],...readings.map((x,i)=>['Física',i+1,'Ensayo físico',group.r,group.p,'',x,100-x,group.p===null?'':group.p*x/(100-x),'','','']),...sessions.map((d,i)=>['Digital',i+1,d.method,d.r,d.p,d.s,d.x,100-d.x,d.result,d.delta,d.v,d.imax])];const cols={3:'R',4:'R',5:'L',6:'L',7:'L',8:'R',10:'V',11:'I'};for(const [index,k] of Object.entries(cols)){rows[0][index]=rows[0][index].replace(/\([^)]*\)/,'('+units[k]+')');for(const row of rows.slice(1)){if(typeof row[index]==='number')row[index]=scaled(row[index],k)}}const file=new Blob(['\uFEFF'+rows.map(row=>row.map(v=>typeof v==='number'?String(+v.toFixed(9)).replace('.',','):v).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='TP4_'+group.name.replace(/[^A-Za-z0-9áéíóúñ_-]/gi,'_')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+
+let importVersion=0, importRows=[], importValues=[], importText='', importBook=null;
+const norm=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function clearPreview(message=''){
+ importValues=[];el('impPreview').replaceChildren();el('impApply').disabled=true;el('impMsg').textContent=message;
+}
+function clearImport(){
+ importVersion++;importRows=[];importText='';importBook=null;clearPreview();el('impFile').value='';el('impConfig').hidden=el('sheetWrap').hidden=el('sepWrap').hidden=true;el('impSep').value='auto';
+}
+function numberCm(s){
+ const t=String(s??'').trim();
+ return /^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:e[+-]?\d+)?$/i.test(t)?Number(t.replace(',','.')):NaN;
+}
+function textRows(text,choice){
+ const lines=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+ const first=lines.split('\n').find(s=>s.trim())||'';
+ const delim=({semi:';',tab:'\t',comma:',',one:''})[choice]??(first.includes('\t')?'\t':first.includes(';')?';':first.includes(',')&&!Number.isFinite(numberCm(first))?',':'');
+ if(!delim)return lines.split('\n').map((v,i)=>({n:i+1,c:[v.trim().replace(/^"(.*)"$/,'$1')]})).filter(r=>r.c[0]!=='');
+ const rows=[];let fields=[],v='',quoted=false,line=1,start=1;
+ for(let i=0;i<=lines.length;i++){
+  const c=lines[i];
+  if(c==='"'){if(quoted&&lines[i+1]==='"'){v+='"';i++}else quoted=!quoted}
+  else if(c===undefined||(c==='\n'&&!quoted)){fields.push(v.trim());if(fields.some(Boolean))rows.push({n:start,c:fields});fields=[];v='';start=++line}
+  else if(c===delim&&!quoted){fields.push(v.trim());v=''}
+  else{v+=c;if(c==='\n')line++}
+ }
+ if(quoted)throw Error('Hay comillas sin cerrar en el archivo.');
+ return rows;
+}
+async function workbook(buffer){
+ const bytes=new Uint8Array(buffer),d=new DataView(buffer),u16=i=>d.getUint16(i,true),u32=i=>d.getUint32(i,true);
+ let end=bytes.length-22;
+ while(end>=Math.max(0,bytes.length-65557)&&u32(end)!==0x06054b50)end--;
+ if(end<0||u32(end)!==0x06054b50)throw Error('El archivo no es un libro .xlsx válido.');
+ const files=new Map(),decoder=new TextDecoder();let off=u32(end+16);
+ for(let i=0;i<u16(end+10);i++){
+  if(u32(off)!==0x02014b50)throw Error('No se pudo leer el índice del libro.');
+  const n=u16(off+28);files.set(decoder.decode(bytes.subarray(off+46,off+46+n)),{method:u16(off+10),packed:u32(off+20),size:u32(off+24),local:u32(off+42)});
+  off+=46+n+u16(off+30)+u16(off+32);
+ }
+ async function xml(name){
+  const f=files.get(name);if(!f||f.size>24*1024*1024)throw Error('Falta una hoja del libro o supera el tamaño admitido.');
+  const pos=f.local+30+u16(f.local+26)+u16(f.local+28),raw=bytes.subarray(pos,pos+f.packed);
+  let data=raw;if(f.method===8){const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));data=new Uint8Array(await new Response(stream).arrayBuffer())}else if(f.method!==0)throw Error('Compresión de Excel no compatible.');
+  const tree=new DOMParser().parseFromString(decoder.decode(data),'application/xml');if(tree.getElementsByTagName('parsererror').length)throw Error('XML de Excel inválido.');return tree;
+ }
+ const nodes=(root,tag)=>Array.from(root.getElementsByTagNameNS('*',tag));
+ const path=(base,target)=>new URL(target,'https://xlsx.local/'+base).pathname.slice(1);
+ const rels=nodes(await xml('xl/_rels/workbook.xml.rels'),'Relationship');
+ const shared=rels.find(r=>r.getAttribute('Type').endsWith('/sharedStrings'));
+ const strings=shared?nodes(await xml(path('xl/workbook.xml',shared.getAttribute('Target'))),'si').map(si=>nodes(si,'t').map(t=>t.textContent).join('')):[];
+ const sheets=nodes(await xml('xl/workbook.xml'),'sheet').flatMap(s=>{
+  const id=s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||s.getAttribute('r:id');
+  const r=rels.find(r=>r.getAttribute('Id')===id&&r.getAttribute('Type').endsWith('/worksheet'));return r?[{name:s.getAttribute('name'),file:path('xl/workbook.xml',r.getAttribute('Target'))}]:[];
+ });
+ return {sheets,async rows(i){const sheet=await xml(sheets[i].file);return nodes(sheet,'row').map((r,index)=>{
+ const c=[];for(const cell of nodes(r,'c')){const ref=(cell.getAttribute('r')||'').match(/^[A-Z]+/);const j=ref?[...ref[0]].reduce((a,v)=>a*26+v.charCodeAt(0)-64,0)-1:c.length;
+ const v=nodes(cell,'v')[0]?.textContent??'';const t=cell.getAttribute('t');c[j]=t==='s'?strings[Number(v)]??'':t==='inlineStr'?nodes(cell,'t').map(e=>e.textContent).join(''):v}
+ return {n:Number(r.getAttribute('r'))||index+1,c}}).filter(row=>row.c.some(v=>String(v).trim()!==''))}};
+}
+function showColumns(detect){
+ clearPreview();if(!importRows.length){el('impConfig').hidden=true;clearPreview('El archivo o la hoja está vacío.');return}
+ if(importRows.length>20000)throw Error('Elegí una serie de hasta 20 000 filas.');
+ const head=importRows[0].c;
+ const l1=head.findIndex(s=>/^(l1|longitud1|posicion)(cm|mm|medida|medidacm|medidamm)?$/.test(norm(s)));
+ if(detect)el('impHeader').checked=l1>=0||!head.some(v=>Number.isFinite(numberCm(v)));
+ const width=importRows.reduce((m,r)=>Math.max(m,r.c.length),0),sel=el('impCol');sel.replaceChildren();
+ for(let i=0;i<width;i++)sel.append(new Option((el('impHeader').checked&&head[i])||'Columna '+(i+1),String(i)));
+ sel.value=String(l1>=0?l1:0);guessFileUnit();el('impConfig').hidden=false;preview();
+}
+function guessFileUnit(){const header=el('impHeader').checked?norm(importRows[0]?.c[Number(el('impCol').value)]):'';el('fileUnit').value=header.endsWith('mm')?'mm':header.endsWith('cm')?'cm':units.L}
+function preview(){
+ clearPreview();const header=el('impHeader').checked, col=Number(el('impCol').value), head=importRows[0]?.c||[];
+ const series=header?head.findIndex(v=>norm(v)==='serie'):-1;
+ const sample=[],values=[],bad=[];let ignored=0;
+ for(const row of importRows.slice(header?1:0)){
+  if(series>=0&&norm(row.c[series])==='digital'){ignored++;continue}
+  const v=numberCm(row.c[col])/scales[el('fileUnit').value];if(!(v>0&&v<100)){bad.push(row.n);continue}
+  values.push(v);if(sample.length<6)sample.push([row.n,v]);
+ }
+ if(bad.length){clearPreview('Revisá la columna seleccionada. Hay valores vacíos o fuera del recorrido del hilo en las filas '+bad.slice(0,8).join(', ')+'.');return}
+ if(!values.length){clearPreview('No se encontraron mediciones físicas en la selección.');return}
+ const table=document.createElement('table');
+ for(const pair of [['Fila de origen','L₁ ('+units.L+')'],...sample.map(([i,x])=>[i,String(scaled(x,'L')).replace('.',',')])]){const r=table.insertRow();pair.forEach(v=>r.insertCell().textContent=v)}
+ el('impPreview').append(table);el('impMsg').textContent=values.length+' mediciones para «'+group.name+'». Vista previa de '+sample.length+'.'+(ignored?' Filas digitales omitidas: '+ignored+'.':'');
+ importValues=values;el('impApply').disabled=false;
+}
+async function readSelection(){
+ const version=++importVersion;clearPreview();el('impConfig').hidden=true;
+ try{const rows=importBook?await importBook.rows(Number(el('impSheet').value)):textRows(importText,el('impSep').value);
+ if(version!==importVersion)return;importRows=rows;showColumns(true)}catch(e){if(version===importVersion)clearPreview(e.message)}
+}
+el('impFile').onchange=async()=>{
+ const file=el('impFile').files[0];clearImport();if(!file)return;const version=importVersion;clearPreview('Leyendo '+file.name+'…');
+ try{if(file.size>16*1024*1024)throw Error('El archivo supera 16 MB.');
+ const buf=await file.arrayBuffer();if(version!==importVersion)return;
+ if(/\.xlsx$/i.test(file.name)){const book=await workbook(buf);if(version!==importVersion)return;if(!book.sheets.length)throw Error('El libro no contiene hojas de datos.');
+ importBook=book;el('impSheet').replaceChildren(...book.sheets.map((s,i)=>new Option(s.name,String(i))));el('sheetWrap').hidden=false}
+ else{if(!/\.(csv|txt|tsv)$/i.test(file.name))throw Error('Elegí un archivo TXT, CSV o Excel (.xlsx).');
+ const bytes=new Uint8Array(buf);const encoding=bytes[0]===255&&bytes[1]===254?'utf-16le':bytes[0]===254&&bytes[1]===255?'utf-16be':'utf-8';
+ importText=new TextDecoder(encoding).decode(bytes);if(encoding==='utf-8'&&importText.includes('\uFFFD'))importText=new TextDecoder('windows-1252').decode(bytes);el('sepWrap').hidden=false}
+ await readSelection()}catch(e){if(version===importVersion)clearPreview('No se pudo importar: '+e.message)}
+};
+el('impSheet').onchange=el('impSep').onchange=readSelection;
+el('impHeader').onchange=()=>showColumns(false);el('impCol').onchange=()=>{guessFileUnit();preview()};el('fileUnit').onchange=preview;
+el('impApply').onclick=()=>{if(!importValues.length)return;const n=importValues.length;for(const x of importValues)readings.push(x);stopEdit();changed();clearImport();el('impMsg').textContent=n+' mediciones agregadas a «'+group.name+'».'};
+
+for(const k of Object.keys(units))el('unit'+k).onchange=()=>{
+ const values=Object.fromEntries(Object.keys(dims).map(id=>[id,baseValue(id)]));const draft=el('reading').value.trim();const length=numberCm(draft)/factor('L');
+ units[k]=el('unit'+k).value;group.units={...units};limits();for(const [id,n] of Object.entries(values))put(id,n);
+ if(draft&&Number.isFinite(length))el('reading').value=String(scaled(length,'L')).replace('.',',');
+ relabel();physicalRows();refresh();update();if(importRows.length&&!el('impConfig').hidden)preview();persist();
+};
+selectGroup();</script></html>
