@@ -41,6 +41,8 @@ Esta aplicación permite a estudiantes y docentes:
 | Módulo | Capacidades |
 | :--- | :--- |
 | **Unidades dinámicas** | Conversión instantánea entre `cm`/`mm`, `Ω`/`mΩ`, `A`/`mA` y `V`/`mV` en toda la interfaz, gráficos y exportaciones. |
+| **Tema claro / oscuro** | Botón en el encabezado para alternar entre modo claro y oscuro, con detección inicial de preferencia del sistema y guardado automático en el navegador. |
+| **Filtro de luz azul** | Modo lectura cálido independiente (combinable con tema claro u oscuro) con tres niveles de intensidad (`Suave`, `Medio`, `Intenso`) mediante atenuación multiplicativa del canal azul y guardado automático. |
 | **Ensayos múltiples** | Creación, renombrado y conmutación entre ensayos independientes con guardado automático en el navegador. |
 | **Importador nativo** | Carga directa de mediciones desde **TXT**, **CSV**, **TSV** y libros de **Excel (`.xlsx`)** sin librerías externas, con vista previa y validación automática. |
 | **Banco SVG interactivo** | Esquema vectorial en vivo con hilo graduado, cursor deslizable, galvanómetro amplificado de cero central y métricas instantáneas ($L_1$, $R_x$ en equilibrio, $\Delta V/V$). |
@@ -54,7 +56,7 @@ Esta aplicación permite a estudiantes y docentes:
 
 - **Navegador compatible:** Google Chrome, Microsoft Edge, Firefox o Safari actualizado (requiere soporte de `DecompressionStream` para importar archivos `.xlsx`).
 - **Ejecución:**
-  1. Descargá o guardá el archivo HTML de la aplicación en tu equipo (por ejemplo, `puente-de-hilo.html`).
+  1. Descargá o guardá `index.html` en tu equipo.
   2. Hacé doble clic sobre el archivo para abrirlo directamente en tu navegador.
   3. No requiere instalación, compilación ni servidor web.
 
@@ -64,9 +66,10 @@ Esta aplicación permite a estudiantes y docentes:
 
 ### 1. Configuración de unidades y ensayo físico
 
-1. En el panel **Unidades del ensayo**, elegí las unidades de trabajo para longitud (`cm` o `mm`), resistencia (`Ω` o `mΩ`), corriente (`A` o `mA`) y tensión (`V` o `mV`).
-2. En **Ensayo físico**, utilizá el ensayo inicial o presioná **Nuevo ensayo** para crear una serie independiente y asignale un nombre descriptivo.
-3. Ingresá el valor de la resistencia patrón utilizada (**$R_p$ física**) y la **$R_x$ de referencia** (si disponés de un valor nominal o medido por otro método).
+1. Si lo deseás, configurá la comodidad visual desde el encabezado: alterná entre **Modo claro** / **Modo oscuro** y activá **Filtro luz azul** (con intensidad `Suave`, `Medio` o `Intenso`) de forma independiente. Ambas preferencias se guardan automáticamente.
+2. En el panel **Unidades del ensayo**, elegí las unidades de trabajo para longitud (`cm` o `mm`), resistencia (`Ω` o `mΩ`), corriente (`A` o `mA`) y tensión (`V` o `mV`).
+3. En **Ensayo físico**, utilizá el ensayo inicial o presioná **Nuevo ensayo** para crear una serie independiente y asignale un nombre descriptivo.
+4. Ingresá el valor de la resistencia patrón utilizada (**$R_p$ física**) y la **$R_x$ de referencia** (si disponés de un valor nominal o medido por otro método).
    - Al actualizar estos valores, el banco digital adopta automáticamente las mismas resistencias.
 
 ### 2. Carga o importación de mediciones
