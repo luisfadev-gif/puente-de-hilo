@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Puente de hilo e instrumental</title>
+<script>(function(){try{var d=document.documentElement.dataset,t=localStorage.getItem('tp4-hilo-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.theme=t;var bf=localStorage.getItem('tp4-hilo-blue-filter'),bl=localStorage.getItem('tp4-hilo-blue-level');d.blueFilter=bf==='on'?'on':'off';d.blueLevel=(bl==='soft'||bl==='medium'||bl==='strong')?bl:'medium';}catch(e){}})();</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#173530;font:16px/1.45 "Segoe UI",sans-serif}main{max-width:1150px;margin:auto;padding:34px 22px}header small,.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#526d65}h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.05em;margin:2px 0 3px}h2{font-size:21px;margin:0 0 14px}p{margin:6px 0 14px}.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);gap:18px;margin:22px 0}.card{background:white;border:1px solid #cbd8d1;border-radius:16px;padding:22px}.board{background:#153c36;color:#f6fcf7}.board .eyebrow{color:#b4d2c8}.board svg{display:block;width:100%;height:auto}.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #63877c;padding-top:13px;gap:8px}.metrics span{display:block;font-size:13px;color:#c2dbd0}.metrics strong{font-size:clamp(16px,2vw,26px)}.pairs,.actions{display:flex;gap:10px;flex-wrap:wrap}.pairs label{flex:1;min-width:82px}label{display:block;font-weight:600;font-size:14px}input[type=number]{width:100%;border:1px solid #9fb5a9;border-radius:7px;padding:8px;font:inherit;color:inherit;margin:4px 0 12px}input[type=range]{width:100%;accent-color:#176850}button{border:1px solid #a4b8ab;color:#194c3e;background:#f1f6f1;border-radius:7px;cursor:pointer;padding:8px 12px;font:600 14px "Segoe UI",sans-serif}button:hover{background:#dcece1}button:focus-visible,input:focus-visible{outline:3px solid #cc8500}.primary{background:#195c48;color:white}.primary:hover{background:#204f42}.status{padding:8px 12px;background:#e9f2eb;border-radius:6px;margin-top:12px;font-size:14px}.board text{fill:#eef9f0;font:16px "Segoe UI",sans-serif}.board .tiny{font-size:13px;fill:#bed7cc}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:6px;border-bottom:1px solid #e1e8e0}th:first-child,td:first-child{text-align:left}th{font-size:13px;background:#eef4ed}td button{padding:4px 9px}details{margin-top:16px}summary{cursor:pointer;font-weight:650}footer{color:#546b61;font-size:14px;margin:16px 0}.scroll{overflow-x:auto}#warn{color:#9a361a}output{font-variant-numeric:tabular-nums}hr{border:0;border-top:1px solid #dce4dc;margin:15px 0}@media(max-width:760px){main{padding:18px 12px}.grid{grid-template-columns:1fr}.card{padding:15px}}
 :root{--ink:#172d48;--blue:#275685;--line:#c9d7e4;--accent:#ffc772}*{box-sizing:border-box}body{background:#ecf1f6;color:var(--ink);font-family:'Segoe UI',sans-serif}main{max-width:1240px}header{border-bottom:1px solid var(--line);padding-bottom:16px}header small,.eyebrow{color:#406384}h1{font-size:clamp(32px,4.4vw,58px)}.grid{grid-template-columns:minmax(0,1.75fr) minmax(275px,1fr)}.card{border-color:var(--line);box-shadow:0 6px 22px #132c4510;margin-bottom:14px}.grid .card{margin:0}.board{background-color:#132d46;background-image:linear-gradient(#40608025 1px,transparent 1px),linear-gradient(90deg,#40608025 1px,transparent 1px);background-size:20px 20px}.board .eyebrow,.metrics span{color:#bed0df}.board .metrics strong{color:white}.board svg{max-height:410px}.status{background:#eaf2fa;color:#183951}.primary{background:#255d88!important;color:white}input[type=range]{accent-color:#275685}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.results>div{background:#edf3f8;padding:13px;border-radius:8px}.results b{display:block;font-size:1.35rem}.plot{width:100%;height:auto;max-height:180px;background:#f6f9fc;border-radius:8px}.pairline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}select{font:inherit;padding:7px;border:1px solid var(--line);border-radius:6px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e68c2a}th{color:#23496d}#session{margin-top:14px}.minor{font-size:.92rem;color:#465e73}.board svg text{font-family:'Segoe UI',sans-serif}#note{min-height:1.4em}@media(max-width:760px){.grid{grid-template-columns:1fr}.results{grid-template-columns:1fr}.card{padding:15px}main{padding:20px 10px}}.components{width:100%;border-collapse:collapse}.components th,.components td{white-space:normal;text-align:left;vertical-align:top;padding:11px}.components tbody th{width:20%}.components tbody tr:nth-child(odd){background:#f3f7fa}@media(max-width:640px){.components thead{display:none}.components tr,.components td,.components th{display:block}.components tbody th{width:auto}.components td{padding-top:0}.components td:last-child:before{content:'Referencia · ';font-weight:650}}
@@ -29,8 +30,103 @@
     border-color: ButtonText;
   }
 }
-#entryForm input,#groupName{background:white;color:#10243a;border:1px solid #65798e;padding:8px;border-radius:6px;font:inherit;max-width:100%;box-sizing:border-box}#groupName{display:block;width:100%;margin-top:4px}#groups{max-width:100%}.actions{margin:6px 0 12px}#rows button{margin:2px}#rows td:last-child{white-space:nowrap}.supply{border:1px solid #9eafbd;border-radius:8px;margin:10px 0 14px}.supply legend{font-weight:700}.supply select{margin-bottom:8px}.display{background:#16354b;color:#fff;padding:8px 12px;border-radius:5px}.display strong{font-size:20px}.supply [hidden]{display:none}#limit{color:#8c340d;font-weight:600}</style>
-<main><header><small>Laboratorio de Física II</small><h1>Puente de hilo</h1><p>Ajustá el cursor hasta centrar la aguja y compará la posición con tus mediciones.</p></header><section class="card" id="unitsPanel"><h2>Unidades del ensayo</h2><div class="pairs"><label>Longitud <select id="unitL"><option value="cm">cm</option><option value="mm">mm</option></select></label><label>Resistencia <select id="unitR"><option value="Ω">Ω</option><option value="mΩ">mΩ</option></select></label><label>Corriente <select id="unitI"><option value="A">A</option><option value="mA">mA</option></select></label><label>Tensión <select id="unitV"><option value="V">V</option><option value="mV">mV</option></select></label></div></section>
+#entryForm input,#groupName{background:white;color:#10243a;border:1px solid #65798e;padding:8px;border-radius:6px;font:inherit;max-width:100%;box-sizing:border-box}#groupName{display:block;width:100%;margin-top:4px}#groups{max-width:100%}.actions{margin:6px 0 12px}#rows button{margin:2px}#rows td:last-child{white-space:nowrap}.supply{border:1px solid #9eafbd;border-radius:8px;margin:10px 0 14px}.supply legend{font-weight:700}.supply select{margin-bottom:8px}.display{background:#16354b;color:#fff;padding:8px 12px;border-radius:5px}.display strong{font-size:20px}.supply [hidden]{display:none}#limit{color:#8c340d;font-weight:600}
+:root{--plot-axis:#849bb1;--plot-text:#244560;--plot-dot:#28699a;--plot-ideal:#c26318}
+.headbar{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.header-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filter-group{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.theme-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px "Segoe UI",sans-serif;cursor:pointer;box-shadow:0 2px 8px #132c4512;white-space:nowrap}
+.theme-btn:hover{background:#e2ecf5}
+.theme-btn:active{transform:scale(.97)}
+.theme-btn svg{width:17px;height:17px;flex:none;display:block}
+.theme-btn.is-active{background:#fff4e0;border-color:#d49635;color:#6b4100}
+.theme-btn.is-active:hover{background:#fde9c4}
+.filter-level{margin:0}
+.filter-level[hidden]{display:none}
+.filter-level select{padding:7px 11px;border-radius:999px;border:1px solid #d49635;background:#fff8eb;color:#5a3700;font:600 13px "Segoe UI",sans-serif;min-height:36px;cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#blueFilterOverlay{position:fixed;inset:0;pointer-events:none;z-index:9999;mix-blend-mode:multiply;background:rgba(255,165,60,0)}
+:root[data-blue-filter="on"][data-blue-level="soft"] #blueFilterOverlay{background:rgba(255,165,60,.24)}
+:root[data-blue-filter="on"][data-blue-level="medium"] #blueFilterOverlay{background:rgba(255,165,60,.42)}
+:root[data-blue-filter="on"][data-blue-level="strong"] #blueFilterOverlay{background:rgba(255,165,60,.62)}
+.plot .axis{stroke:var(--plot-axis)}
+.plot .axis-label{fill:var(--plot-text)}
+.plot .dot{fill:var(--plot-dot)}
+.plot .ideal-line{stroke:var(--plot-ideal)}
+button:disabled{opacity:.5;cursor:not-allowed}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#e6eff7;
+  --blue:#58a6df;
+  --line:#273d55;
+  --accent:#ffc772;
+  --plot-axis:#5f7f9e;
+  --plot-text:#c7daec;
+  --plot-dot:#58aef0;
+  --plot-ideal:#ff9642;
+}
+:root[data-theme="dark"] body{background:#0b1622;color:var(--ink)}
+:root[data-theme="dark"] header{border-bottom-color:var(--line)}
+:root[data-theme="dark"] header small,:root[data-theme="dark"] .eyebrow{color:#8eb2d4}
+:root[data-theme="dark"] .card{background:#122131;border-color:var(--line);box-shadow:0 8px 26px #00000045}
+:root[data-theme="dark"] .board{background-color:#0d2135;background-image:linear-gradient(#4d79a626 1px,transparent 1px),linear-gradient(90deg,#4d79a626 1px,transparent 1px);border-color:#2d4a68}
+:root[data-theme="dark"] .board .eyebrow,:root[data-theme="dark"] .metrics span{color:#b9d0e4}
+:root[data-theme="dark"] .metrics{border-top-color:#355675}
+:root[data-theme="dark"] .theme-btn{background:#172a3e;border-color:#34506d;color:#e6eff7;box-shadow:0 2px 10px #00000038}
+:root[data-theme="dark"] .theme-btn:hover{background:#213a54}
+:root[data-theme="dark"] .theme-btn.is-active{background:#332614;border-color:#c98c32;color:#ffd996}
+:root[data-theme="dark"] .theme-btn.is-active:hover{background:#42311a}
+:root[data-theme="dark"] .filter-level select,:root[data-theme="dark"] .filter-level option{color-scheme:dark;background:#2a2013;border-color:#b8802e;color:#ffe0a8}
+:root[data-theme="dark"] button{background:#1a2f45;border-color:#365370;color:#dceaf7}
+:root[data-theme="dark"] button:hover{background:#243f5b}
+:root[data-theme="dark"] .primary{background:#2c71a6!important;border-color:#3e88c2;color:#fff}
+:root[data-theme="dark"] .primary:hover{background:#3581bc!important}
+:root[data-theme="dark"] .status{background:#173149;color:#dcebf8;border:1px solid #2b4d6d}
+:root[data-theme="dark"] .results>div{background:#182b3f;color:var(--ink)}
+:root[data-theme="dark"] .plot{background:#0e1b29}
+:root[data-theme="dark"] .minor,:root[data-theme="dark"] footer{color:#9ab2c8}
+:root[data-theme="dark"] hr{border-top-color:#263c52}
+:root[data-theme="dark"] th{background:#182c40;color:#cbe0f2}
+:root[data-theme="dark"] th,:root[data-theme="dark"] td{border-bottom-color:#243a50}
+:root[data-theme="dark"] .components tbody tr:nth-child(odd){background:#162739}
+:root[data-theme="dark"] .supply{border-color:#314b66}
+:root[data-theme="dark"] .display{background:#091522;border:1px solid #284561;color:#fff}
+:root[data-theme="dark"] #warn,:root[data-theme="dark"] #limit{color:#ff9b6e}
+:root[data-theme="dark"] input[type="range"],:root[data-theme="dark"] input[type="checkbox"]{accent-color:#58aef0}
+:root[data-theme="dark"] .card input[type="number"],
+:root[data-theme="dark"] .card select,
+:root[data-theme="dark"] .card option,
+:root[data-theme="dark"] #entryForm input,
+:root[data-theme="dark"] #groupName{
+  color-scheme:dark;
+  background-color:#0d1a27;
+  color:#eef5fc;
+  border-color:#3c5773;
+}
+:root[data-theme="dark"] .card input[type="number"]:focus-visible,
+:root[data-theme="dark"] .card select:focus-visible,
+:root[data-theme="dark"] #entryForm input:focus-visible,
+:root[data-theme="dark"] #groupName:focus-visible{
+  outline-color:#64b3ef;
+}
+:root[data-theme="dark"] input::placeholder{color:#7c97b1}
+:root[data-theme="dark"] button:focus-visible,:root[data-theme="dark"] input:focus-visible,:root[data-theme="dark"] select:focus-visible,:root[data-theme="dark"] summary:focus-visible{outline-color:#f0a143}
+@media (forced-colors: active){
+  #blueFilterOverlay{display:none}
+  :root[data-theme="dark"] .card input[type="number"],
+  :root[data-theme="dark"] .card select,
+  :root[data-theme="dark"] .card option,
+  :root[data-theme="dark"] #entryForm input,
+  :root[data-theme="dark"] #groupName{
+    color:FieldText;
+    background-color:Field;
+    border-color:ButtonText;
+  }
+}
+@media print{#blueFilterOverlay,.header-controls{display:none}}
+@media(prefers-reduced-motion:no-preference){body,.card,.status,.results>div,.plot,th,button,input,select,#blueFilterOverlay{transition:background-color .22s ease,color .2s ease,border-color .2s ease}}</style>
+<div id="blueFilterOverlay" aria-hidden="true"></div>
+<main><header><div class="headbar"><div><small>Laboratorio de Física II</small><h1>Puente de hilo</h1><p>Ajustá el cursor hasta centrar la aguja y compará la posición con tus mediciones.</p></div><div class="header-controls"><div class="filter-group"><button type="button" id="blueToggle" class="theme-btn" aria-pressed="false" aria-label="Activar filtro de luz azul" title="Reduce la luz azul de la pantalla (similar a Luz nocturna / modo lectura)"><span id="blueIcon" aria-hidden="true"></span><span id="blueText">Filtro luz azul</span></button><label id="blueLevelWrap" class="filter-level" hidden><span class="sr-only">Intensidad del filtro de luz azul</span><select id="blueLevel" aria-label="Intensidad del filtro de luz azul"><option value="soft">Suave</option><option value="medium" selected>Medio</option><option value="strong">Intenso</option></select></label></div><button type="button" id="themeToggle" class="theme-btn" aria-pressed="false" aria-label="Cambiar a modo oscuro"><span id="themeIcon" aria-hidden="true"></span><span id="themeText">Modo oscuro</span></button></div></div></header><section class="card" id="unitsPanel"><h2>Unidades del ensayo</h2><div class="pairs"><label>Longitud <select id="unitL"><option value="cm">cm</option><option value="mm">mm</option></select></label><label>Resistencia <select id="unitR"><option value="Ω">Ω</option><option value="mΩ">mΩ</option></select></label><label>Corriente <select id="unitI"><option value="A">A</option><option value="mA">mA</option></select></label><label>Tensión <select id="unitV"><option value="V">V</option><option value="mV">mV</option></select></label></div></section>
 <section class="card"><h2>Ensayo físico</h2><div class="actions"><select id="groups" aria-label="Elegir ensayo"></select><button id="newGroup">Nuevo ensayo</button></div>
 <div class="pairs"><label>Nombre del ensayo<input id="groupName" maxlength="70"></label><label>Rₚ física (Ω)<input id="physP" type="number" step="any" min="0.001" max="1000000"></label><label>Rₓ de referencia (Ω)<input id="physR" type="number" step="any" min="0.001" max="1000000"></label></div>
 <p class="minor">Cargá la posición de equilibrio medida desde el extremo de Rₓ. El hilo mide 100 cm. Al cambiar las resistencias del ensayo, el banco digital adopta esos valores.</p>
@@ -193,10 +289,10 @@ function renderChart(ideal){
  el('gap').textContent=ideal===null?'—':(ideal>=avg?'+':'')+display(ideal-avg,'L',2)+' '+units.L+'';
  const lo=Math.floor( readings.reduce((a,b)=>Math.min(a,b),ideal??avg)*2)/2-.2, hi=Math.ceil(readings.reduce((a,b)=>Math.max(a,b),ideal??avg)*2)/2+.2;
  const px=v=>48+644*(v-lo)/(hi-lo);
- let svg='<path d="M48 97H692" stroke="#849bb1"/>';
- for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,x=px(v);svg+='<path d="M'+x+' 94v8" stroke="#849bb1"/><text x="'+x+'" y="122" text-anchor="middle" fill="#244560" font-size="14">'+display(v,'L',2)+'</text>'}
- const frequencies=new Map();for(const v of readings)frequencies.set(v,(frequencies.get(v)||0)+1);const stride=Math.min(15,65/Math.max(1,...frequencies.values()));const stack=new Map();for(const v of readings){let count=stack.get(v)||0;stack.set(v,count+1);svg+='<circle cx="'+px(v)+'" cy="'+(83-count*stride)+'" r="6" fill="#28699a"><title>'+display(v,'L',2)+' '+units.L+'</title></circle>'}
- if(ideal!==null)svg+='<path d="M'+px(ideal)+' 20V97" stroke="#c26318" stroke-width="3"><title>Equilibrio teórico</title></path>';
+ let svg='<path class="axis" d="M48 97H692"/>';
+ for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,x=px(v);svg+='<path class="axis" d="M'+x+' 94v8"/><text class="axis-label" x="'+x+'" y="122" text-anchor="middle" font-size="14">'+display(v,'L',2)+'</text>'}
+ const frequencies=new Map();for(const v of readings)frequencies.set(v,(frequencies.get(v)||0)+1);const stride=Math.min(15,65/Math.max(1,...frequencies.values()));const stack=new Map();for(const v of readings){let count=stack.get(v)||0;stack.set(v,count+1);svg+='<circle class="dot" cx="'+px(v)+'" cy="'+(83-count*stride)+'" r="6"><title>'+display(v,'L',2)+' '+units.L+'</title></circle>'}
+ if(ideal!==null)svg+='<path class="ideal-line" d="M'+px(ideal)+' 20V97" stroke-width="3"><title>Equilibrio teórico</title></path>';
  el('chart').innerHTML=svg;
  el('spread').textContent='Rₓ media: '+(group.p===null?'—':display(mean(rs),'R',3))+' '+units.R+'. '+(n>1?'Desviación estándar muestral de L₁: '+display(sd,'L',3)+' '+units.L+'. Incertidumbre estándar de la media por repetición: '+display(sd/Math.sqrt(n),'L',3)+' '+units.L+'.':'Con dos o más lecturas se calcula la dispersión.')+' Diferencia de la Rₓ media respecto de la referencia física: '+(group.p===null||group.r===null?'—':display(mean(rs)-group.r,'R',3))+' '+units.R+'.';}
 function setStep(pos){const s=step();for(const id of ['pos','slider']){Object.assign(el(id),{min:s,max:(100-s).toFixed(2),step:s})}limits();move(pos)}
@@ -318,4 +414,40 @@ for(const k of Object.keys(units))el('unit'+k).onchange=()=>{
  if(draft&&Number.isFinite(length))el('reading').value=String(scaled(length,'L')).replace('.',',');
  relabel();physicalRows();refresh();update();if(importRows.length&&!el('impConfig').hidden)preview();persist();
 };
+const themeKey='tp4-hilo-theme';
+const moonSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';
+const sunSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>';
+function applyTheme(mode,save){
+ const dark=mode==='dark';
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ const btn=el('themeToggle');
+ btn.setAttribute('aria-pressed',String(dark));
+ btn.setAttribute('aria-label',dark?'Cambiar a modo claro':'Cambiar a modo oscuro');
+ el('themeIcon').innerHTML=dark?sunSvg:moonSvg;
+ el('themeText').textContent=dark?'Modo claro':'Modo oscuro';
+ if(save){try{localStorage.setItem(themeKey,dark?'dark':'light')}catch{}}
+}
+el('themeToggle').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true);
+const prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');
+if(prefersDark&&prefersDark.addEventListener)prefersDark.addEventListener('change',e=>{let stored=null;try{stored=localStorage.getItem(themeKey)}catch{}if(stored!=='dark'&&stored!=='light')applyTheme(e.matches?'dark':'light',false)});
+applyTheme(document.documentElement.dataset.theme==='dark'?'dark':'light',false);
+const blueKey='tp4-hilo-blue-filter',blueLevelKey='tp4-hilo-blue-level';
+const eyeWarmSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>';
+function applyBlueFilter(enabled,level,save){
+ const on=Boolean(enabled);
+ const lvl=(level==='soft'||level==='medium'||level==='strong')?level:'medium';
+ document.documentElement.dataset.blueFilter=on?'on':'off';
+ document.documentElement.dataset.blueLevel=lvl;
+ const btn=el('blueToggle');
+ btn.setAttribute('aria-pressed',String(on));
+ btn.setAttribute('aria-label',on?'Desactivar filtro de luz azul':'Activar filtro de luz azul');
+ btn.classList.toggle('is-active',on);
+ el('blueIcon').innerHTML=eyeWarmSvg;
+ el('blueLevel').value=lvl;
+ el('blueLevelWrap').hidden=!on;
+ if(save){try{localStorage.setItem(blueKey,on?'on':'off');localStorage.setItem(blueLevelKey,lvl)}catch{}}
+}
+el('blueToggle').onclick=()=>applyBlueFilter(document.documentElement.dataset.blueFilter!=='on',el('blueLevel').value,true);
+el('blueLevel').onchange=()=>applyBlueFilter(true,el('blueLevel').value,true);
+applyBlueFilter(document.documentElement.dataset.blueFilter==='on',document.documentElement.dataset.blueLevel,false);
 selectGroup();</script></html>
